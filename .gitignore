@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/
+models/
+results/
+*.npz
+*.npy
+*.csv
+*.xlsx
+*.wav
+*.mp4
+*.safetensors
+*.pt
+*.pth
