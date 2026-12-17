@@ -1,5 +1,3 @@
-"""Direction-constrained item updates and bounded reconciliation (Methods 3.3)."""
-
 from typing import NamedTuple
 
 import numpy as np
@@ -64,7 +62,7 @@ def prediction(total, items, correction):
 
 
 def reconcile(items, total, weights, *, limits=3.):
-    """Project onto the box and exact row sums with positive diagonal adjustment weights."""
+    """Project each row to its target sum within the item bounds. Weights must be positive."""
     items = np.asarray(items, dtype=np.float64)
     weights = np.asarray(weights, dtype=np.float64)
     limits = np.broadcast_to(np.asarray(limits, dtype=np.float64), (items.shape[1],))
@@ -83,13 +81,11 @@ def reconcile(items, total, weights, *, limits=3.):
 
 
 def blend_margins(full, focal, neighbors):
-    """Combine the full-window, focal-only and neighbor-only margins."""
     explained = np.clip(np.sign(full) * neighbors, 0, np.abs(full))
     return focal + expit(2 * (np.abs(full) - np.abs(focal) - explained)) * (full - focal)
 
 
 def evidence_features(margins, positions):
-    """Return other-item shared features and four local channels for each item."""
     if margins.ndim != 3 or margins.shape != positions.shape or margins.shape[1:] != (8, 6):
         raise ValueError("Expected matching arrays with shape (interviews, 8 items, 6 candidates).")
     positive, negative = np.maximum(margins, 0), np.maximum(-margins, 0)
@@ -100,7 +96,6 @@ def evidence_features(margins, positions):
 
 
 def projection_weights(observed, oof_items):
-    """Estimate the positive diagonal adjustment weights from training residuals."""
     covariance = np.cov(observed - np.clip(oof_items, 0, 3), rowvar=False)
     variance = covariance.diagonal()
     weights = np.maximum(.5 * (covariance.sum(axis=1) + variance), .1 * variance.mean())
@@ -117,11 +112,7 @@ class FoldPrediction(NamedTuple):
 
 def predict_fold(observed, oof_items, base_total, base_items,
                  shared_train, shared_held, local_train, local_held, *, controls=()):
-    """Fit on training residuals and project the original and control profiles at one total.
-
-    Each control replaces only the held local channels. Its item scores are
-    projected to the original prediction's updated total.
-    """
+    """Replace held local channels for each control and use the original updated total."""
     weights = projection_weights(observed, oof_items)
     variants = (local_held, *controls)
     stacked_local = np.concatenate((local_train, *variants))

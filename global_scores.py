@@ -1,5 +1,3 @@
-"""The paper's global E-DAIC feature design and initial score models (Methods 3.2)."""
-
 from pathlib import Path
 
 import numpy as np
@@ -96,8 +94,6 @@ class GlobalFeatures:
 
 
 class MeanReplacementFeatures(GlobalFeatures):
-    """Fold-local V8 design used by the paper, with the global mean in eight reserved slots."""
-
     def __init__(self, corpus):
         super().__init__(corpus)
         copies = np.tile(corpus.mean, (1, corpus.items.shape[1]))
@@ -110,8 +106,7 @@ class MeanReplacementFeatures(GlobalFeatures):
         indices = np.r_[train, evaluate]
         is_official = np.array_equal(train, self.official_train) and np.array_equal(evaluate, self.official_test)
         tfidf = self.cached_tfidf[indices] if is_official else self.tfidf_view(train, indices)
-        # Centering leaves at most n-1 independent training directions. A null direction
-        # can have tiny training variance and amplify held scores during standardization.
+        # Centered training data have rank at most n - 1.
         components = min(128, len(train)-1, self.audio.shape[1])
         audio_pca = PCA(n_components=components, random_state=0).fit(self.audio[train])
         pca_scores = audio_pca.transform(self.audio[indices])

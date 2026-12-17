@@ -1,5 +1,3 @@
-"""Run the paper's E-DAIC model and fixed-total controls on local inputs."""
-
 import argparse
 import json
 from pathlib import Path

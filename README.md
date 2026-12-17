@@ -1,17 +1,30 @@
-# Direction-constrained estimation of PHQ-8 symptom profiles from multimodal interviews
+# Direction-constrained item updates and bounded projection for PHQ-8 symptom profiles from multimodal interviews
 
-Core implementation of the paper's E-DAIC scoring and fixed-total comparisons.
+[简体中文](README.zh-CN.md)
+
+Two interviews can have the same PHQ-8 total and point to different symptoms. This repository contains the E-DAIC model used in the paper and the comparisons that test where the model assigns evidence when the total is held fixed.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [run_edaic.py](run_edaic.py) | Run an E-DAIC evaluation split. |
+| [directional.py](directional.py) | Fit signed item corrections and project scores to a fixed total. |
+| [global_scores.py](global_scores.py) | Build fold-local features and estimate initial total and item scores. |
+| [evidence.py](evidence.py) | Retrieve passages, score evidence margins, or read cached margins. |
+| [comparisons.py](comparisons.py) | Match adjustments and compute paired comparisons and metrics. |
+| [demo.py](demo.py) | Exercise the pipeline on synthetic inputs. |
 
 ## Quick start
 
-Run the commands below from this directory. The dependencies in `requirements.txt` are the versions used to verify this release with Python 3.13.
+Run these commands from the repository root. The pinned dependencies were tested with Python 3.13.
 
 ```sh
 python -m pip install -r requirements.txt
 python demo.py
 ```
 
-The demo uses synthetic features and margins. It exercises the global regressors, training-fold residual fit, bounded projection, and polarity and item-assignment controls.
+The demo uses synthetic inputs and checks that all eight projected scores stay in bounds and sum to the target.
 
 ## E-DAIC reproduction
 

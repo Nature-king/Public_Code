@@ -1,5 +1,3 @@
-"""Exercise the core scoring and matched controls with synthetic inputs."""
-
 import numpy as np
 from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler

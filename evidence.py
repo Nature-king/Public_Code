@@ -1,5 +1,3 @@
-"""Passage retrieval, NLI scoring and evidence-cache loading (Methods 3.3)."""
-
 from pathlib import Path
 
 import numpy as np
@@ -85,12 +83,11 @@ def recent_hypothesis(text):
 
 
 def contextual_premise(tokenizer, target, previous, following, budget):
-    """Fit neighbors around the intact target, in chronological order."""
     return "\n".join(part for part in contextual_parts(tokenizer, target, previous, following, budget) if part)
 
 
 def contextual_parts(tokenizer, target, previous, following, budget):
-    """Return the retained neighbors separately for matched context ablations."""
+    """Keep the target intact and trim adjacent turns to fit the token budget."""
     target_tokens = len(tokenizer.encode(target, add_special_tokens=False))
     if target_tokens >= budget:
         return "", target, ""
@@ -155,11 +152,7 @@ def encode_anchors(checkpoint):
 
 
 def score_passages(corpus, bge_checkpoint, nli_checkpoint):
-    """Return full, focal and neighbor NLI margins and retrieved row positions.
-
-    Checkpoints are local directories. Corpus embeddings must already be
-    aligned with the transcript rows and produced with the BGE revision above.
-    """
+    """Use local checkpoints. BGE embeddings must match the checkpoint and transcript row order."""
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -223,7 +216,6 @@ def score_passages(corpus, bge_checkpoint, nli_checkpoint):
 
 
 def load_original_evidence(corpus, evidence_dir):
-    """Load the three locally generated archives used for the paper's E-DAIC run."""
     evidence_dir = Path(evidence_dir)
     shape = (len(corpus.pids), len(HYPOTHESES), TOP_K)
     file = evidence_dir / "dual_polarity" / "posterior_inputs.npz"

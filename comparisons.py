@@ -1,5 +1,3 @@
-"""Fixed-total controls, paired inference and agreement measures (Methods 3.4 and 3.6)."""
-
 from functools import lru_cache
 
 import numpy as np
@@ -65,7 +63,7 @@ def exact_pairs(actual, predicted, protocol, caliper, *, groups=None):
 
 
 def match_projected(base, own, placebo, *, limits=3.):
-    """Interpolate both bounded outputs to the largest equal feasible radius on their rays."""
+    """Match adjustment norms by shrinking the larger displacement from base."""
     left, right = own - base, placebo - base
     size_l, size_r = (np.linalg.norm(d, axis=-1, keepdims=True) for d in (left, right))
     radius = np.minimum(size_l, size_r)
@@ -108,7 +106,6 @@ def macro_ccc(actual, predicted):
 
 
 def score_metrics(observed, total, items):
-    """Return aggregate metrics without participant-level predictions."""
     true_total = observed.sum(axis=1)
     errors = total - true_total
     return {
