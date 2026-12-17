@@ -1,39 +1,73 @@
-# 从多模态访谈估计 PHQ-8 症状分数
+# E-DAIC 核心评分与复现
 
 [English](README.md)
 
-两段访谈的 PHQ-8 总分可以相同，具体症状却可能不同。这里公开论文在 E-DAIC 上使用的逐项评分代码，以及固定总分后翻转证据方向、调换证据归属的对照实验。
+主流程生成初始总分和八个条目分，依据访谈片段中的支持和否认证据做方向约束修正，再通过有界投影协调条目分数与更新总分。固定总分对照比较翻转证据方向、重新分配证据前后的条目误差。
 
-## 先跑示例
+## 先运行合成示例
 
-在仓库根目录运行以下命令。依赖版本已在 Python 3.13 下验证。
+在本目录运行下列命令。依赖版本已在 Python 3.13 下验证。
 
-```sh
+```powershell
 python -m pip install -r requirements.txt
 python demo.py
 ```
 
-示例使用合成输入，检查八项分数是否在允许范围内，以及加总是否等于目标总分。
+## 运行正式评估
 
-## 复现 E-DAIC 实验
-
-使用已获授权的 E-DAIC 数据。运行入口需要 *labels/detailed_lables.csv*、带 *Text* 列的受试者转录文件，以及按受试者对齐的特征和证据缓存。
-
-```sh
-python run_edaic.py --dataset-dir path/to/EDAIC --feature-cache-dir path/to/feature_caches --evidence-dir path/to/evidence_caches --split official
+```powershell
+python run_edaic.py --dataset-dir "E:/data/E-DAIC" --feature-cache-dir "E:/data/edaic_features" --evidence-dir "E:/data/edaic_evidence" --split official
 ```
 
-*official* 对应论文的官方划分回顾性评估。*development* 运行重复五折验证，*holdout* 运行按访谈方式留出的评估。程序输出汇总指标。
+把三个路径换为本机的授权数据和缓存目录。程序在终端输出汇总指标。
 
-特征文件、数组键和证据缓存的路径见[英文版的输入说明](README.md#feature-caches)。如果需要重新给访谈片段打分，可安装 PyTorch 和 Transformers，并使用 *--bge-checkpoint* 和 *--nli-checkpoint* 替代 *--evidence-dir*。BGE-M3 片段向量需要与转录话轮逐行对应。
-
-| 文件 | 用途 |
+| `--split` 参数 | 评估范围 |
 | --- | --- |
-| [run_edaic.py](run_edaic.py) | 加载输入并按指定划分评估 |
-| [directional.py](directional.py) | 拟合方向约束修正并执行有界投影 |
-| [global_scores.py](global_scores.py) | 构建折内特征，估计初始总分和条目分 |
-| [evidence.py](evidence.py) | 检索访谈片段，计算或读取证据分数 |
-| [comparisons.py](comparisons.py) | 匹配修正幅度，计算配对比较和评分指标 |
-| [demo.py](demo.py) | 用合成输入检查评分流程 |
+| `official` | 官方划分的 56 场访谈，按论文作回顾性评估 |
+| `development` | 218 人开发集，三次重复五折交叉验证 |
+| `holdout` | 按访谈方式留出 30 场自主访谈，用其余 188 场拟合 |
 
-数据、缓存、逐人预测和模型权重由使用者在本地准备。CMDC 和 PDCH 的实验使用各自的数据处理流程。
+使用原始缓存复核时，官方划分总分 MAE 为 3.2437，平均条目 CCC 为 0.5556，对应论文中舍入后的 3.244 和 0.556。
+
+## 数据目录和缓存
+
+`--dataset-dir` 指向 E-DAIC 发布目录，其中包括 `labels/detailed_lables.csv` 和 `data/<id>_P/<id>_Transcript.csv`。转录表包含 `Text` 列。标签文件名中的 `lables` 是运行入口使用的拼写。
+
+`--feature-cache-dir` 下的受试者行顺序以 `edaic_m3.npz` 为准。运行入口会检查带受试者 ID 的缓存。
+
+| 文件 | 数组键 |
+| --- | --- |
+| `edaic_m3.npz` | `pids`、`split`、`y`、`ST` |
+| `edaic_utt_m3.npz` | `pids`、`flat`、`off` |
+| `edaic_large.npz` | `GP` |
+| `edaic_large_extra.npz` | `c4` |
+| `edaic_large_chunks.npz` | `c10`、`tm` |
+| `edaic_large_long.npz` | `GP`、`chunk` |
+| `edaic_large_pool.npz` | `maxp`、`topic`、`tfidf` |
+| `edaic_av.npz` | `audio`、`visual` |
+| `edaic_w2v.npz` | `w2v` |
+| `edaic_utt.npz` | `U`、`mask` |
+| `edaic_stats_rich.npz` | `stats` |
+
+证据缓存按以下相对路径放在 `--evidence-dir` 下。
+
+| 相对路径 | 数组键 |
+| --- | --- |
+| `dual_polarity/posterior_inputs.npz` | `pids`、`real_rows`、`budget`、`positive`、`paraphrase` |
+| `edaic_target_context_attribution/development_directions.npz` | `ids`、`budget`、`turns`、`target`、`neighbors` |
+| `edaic_bounded_official_evaluation/heldout_directions.npz` | `ids`、`budget`、`turns`、`target`、`neighbors` |
+
+也可以安装 PyTorch 和 Transformers，用 `--bge-checkpoint` 和 `--nli-checkpoint` 指向本地模型，再重新给访谈片段打分。模型版本见 [evidence.py](evidence.py)。已有片段向量须与转录话轮逐行对应。
+
+## 各文件负责什么
+
+| 文件 | 作用 |
+| --- | --- |
+| [run_edaic.py](run_edaic.py) | 加载输入，按指定划分评估 |
+| [global_scores.py](global_scores.py) | 构建折内特征并估计初始总分与条目分 |
+| [evidence.py](evidence.py) | 检索片段，计算或读取证据分数 |
+| [directional.py](directional.py) | 拟合方向约束修正并执行有界投影 |
+| [comparisons.py](comparisons.py) | 匹配调整幅度，计算配对比较和汇总指标 |
+| [demo.py](demo.py) | 用合成输入核对评分流程 |
+
+E-DAIC 数据、特征缓存、逐人预测和模型权重由使用者在本地准备。论文中的 CMDC 和 PDCH 分析使用各自的数据处理流程。
