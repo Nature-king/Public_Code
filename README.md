@@ -4,6 +4,28 @@
 
 Two interviews can have the same PHQ-8 total and point to different symptoms. This repository contains the E-DAIC model used in the paper and the comparisons that test where the model assigns evidence when the total is held fixed.
 
+## Final model and reproduction scope
+
+Table 3 reports the following retrospective results on the 56 official E-DAIC interviews. Earlier development used results from this split. Omitting one participant reversed both total-score gains.
+
+| Model | Total MAE | Total RMSE | Total CCC | Mean item CCC | Item MSE |
+|---|---:|---:|---:|---:|---:|
+| Base | 3.244 | 4.124 | 0.752 | 0.556 | 0.6503 |
+| Final (round 24) | 3.216 | 4.063 | 0.757 | 0.561 | 0.6281 |
+
+1. Use `run_edaic.py` for the base model and its fixed-total controls. Run `python demo.py` to check the constraints on synthetic data.
+2. The final model [reallocates item scores](workbench/profile24.py) and [adjusts the total](workbench/score24.py) separately. [freeze24.py](workbench/freeze24.py) combines them by bounded projection. In [test24.py](workbench/test24.py), `primary`, `profile`, `total_only` and `combined` denote the base, reallocation only, total adjustment only and final models.
+3. See [nested selection](workbench/nested24.py), [speech analysis](workbench/speech26.py), [Chinese transfer](workbench/chinese27.py) and [sensitivity checks](workbench/audit27.py). Rounds 25–27 are exploratory.
+4. [Supplementary analyses](supplement/run_tables.py) recompute selected subgroup and evidence exchange results from authorized arrays. See `python supplement/run_tables.py --help`. Project mode requires the original workspace and its legacy analysis modules.
+
+The research scripts retain the original directory layout. Use a separate working copy because some scripts write results. Full evaluation requires licensed datasets, feature caches, earlier experiment outputs, model weights and locked predictions. These inputs are excluded. The original data path is `F:/dataset`. The optional speech encoder expects the audeering snapshot under `hf_cache/hub`.
+
+For an import check from this repository root, run the following after installing the dependencies.
+
+```shell
+python -c "import sys; sys.path.insert(0, 'workbench'); import freeze24, test24, speech26, chinese27"
+```
+
 ## Files
 
 | File | Purpose |
@@ -34,7 +56,7 @@ Use a locally authorized copy of the E-DAIC release. The runner requires `labels
 python run_edaic.py --dataset-dir path/to/EDAIC --feature-cache-dir path/to/feature_caches --evidence-dir path/to/evidence_caches --split official
 ```
 
-Use `--split development` for repeated five-fold evaluation and `--split holdout` for the interview-protocol holdout. On the authorized local inputs, the official split reproduced the archived predictions within `2e-6`. The corresponding total MAE and mean item CCC were 3.2437 and 0.5556. The development reductions in item MSE for preserving direction and assignment were 0.0478 and 0.0276. In the protocol holdout they were 0.0533 and 0.0451.
+Use `--split development` for repeated five-fold evaluation and `--split holdout` for the interview-protocol holdout. On the authorized local inputs, the official split reproduced the archived predictions within `2e-6`. The base model’s total MAE and mean item CCC were 3.2437 and 0.5556. The development reductions in item MSE for preserving direction and assignment were 0.0478 and 0.0276. In the protocol holdout they were 0.0533 and 0.0451.
 
 ### Feature caches
 

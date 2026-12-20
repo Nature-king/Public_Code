@@ -14,3 +14,8 @@ results/
 *.safetensors
 *.pt
 *.pth
+workbench/*_local/
+workbench/*_cache/
+*.bin
+*.safetensors
+/hf_cache/

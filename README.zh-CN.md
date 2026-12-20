@@ -4,6 +4,28 @@
 
 主流程生成初始总分和八个条目分，依据访谈片段中的支持和否认证据做方向约束修正，再通过有界投影协调条目分数与更新总分。固定总分对照比较翻转证据方向、重新分配证据前后的条目误差。
 
+## 第 24 轮最终模型与复现范围
+
+正文表 3 比较了基础模型和第 24 轮最终模型。下表为官方 56 人划分的回顾性结果。前期开发已参考该划分，不能据此认定模型在新样本上的优势。去掉一名受试者后，两项总分增益均反转。
+
+| 模型 | 总分 MAE | 总分 RMSE | 总分 CCC | 平均条目 CCC | 条目 MSE |
+|---|---:|---:|---:|---:|---:|
+| 基础模型 | 3.244 | 4.124 | 0.752 | 0.556 | 0.6503 |
+| 第 24 轮 | 3.216 | 4.063 | 0.757 | 0.561 | 0.6281 |
+
+1. `run_edaic.py` 运行基础模型及固定总分下的对照实验。`demo.py` 用合成数据验证评分约束。
+2. [条目重分配](workbench/profile24.py)和[总分调整](workbench/score24.py)分别计算。[最终组合](workbench/freeze24.py)执行有界投影。[评估](workbench/test24.py)中 `primary`、`profile`、`total_only`、`combined` 依次表示基础模型、仅重分配、仅调总分和最终模型。
+3. [嵌套选择](workbench/nested24.py)、[语音分析](workbench/speech26.py)、[中文分析](workbench/chinese27.py)与[后续复核](workbench/audit27.py)用于探索和敏感性分析。第 25–27 轮未替换论文主模型。
+4. [补充分析入口](supplement/run_tables.py)使用授权数组复算部分分组和配对结果。运行 `python supplement/run_tables.py --help` 查看参数。`--project` 需要原始研究工作区和旧版分析模块。
+
+研究脚本沿用原有目录。请在隔离的工作副本中运行，部分脚本会写入本地结果。完整复算需要授权语料、预计算特征、前序轮次缓存和表格、模型权重及锁定预测。原数据目录为 `F:/dataset`，语音编码器读取 `hf_cache/hub` 下的 audeering 快照。仓库不分发这些输入。
+
+在仓库根目录检查主要入口的导入情况。
+
+```shell
+python -c "import sys; sys.path.insert(0, 'workbench'); import freeze24, test24, speech26, chinese27"
+```
+
 ## 先运行合成示例
 
 在本目录运行下列命令。依赖版本已在 Python 3.13 下验证。
@@ -27,7 +49,7 @@ python run_edaic.py --dataset-dir "E:/data/E-DAIC" --feature-cache-dir "E:/data/
 | `development` | 218 人开发集，三次重复五折交叉验证 |
 | `holdout` | 按访谈方式留出 30 场自主访谈，用其余 188 场拟合 |
 
-使用原始缓存复核时，官方划分总分 MAE 为 3.2437，平均条目 CCC 为 0.5556，对应论文中舍入后的 3.244 和 0.556。
+使用原始缓存复核基础模型时，官方划分总分 MAE 为 3.2437，平均条目 CCC 为 0.5556，对应论文中舍入后的 3.244 和 0.556。
 
 ## 数据目录和缓存
 
