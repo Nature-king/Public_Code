@@ -19,3 +19,7 @@ workbench/*_cache/
 *.bin
 *.safetensors
 /hf_cache/
+
+# Two reviewed, group-level supplementary tables
+!/supplement/aggregate/S3B.csv
+!/supplement/aggregate/retrieval.csv

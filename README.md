@@ -20,6 +20,12 @@ Table 3 reports the following retrospective results on the 56 official E-DAIC in
 
 The research scripts retain the original directory layout. Use a separate working copy because some scripts write results. Full evaluation requires licensed datasets, feature caches, earlier experiment outputs, model weights and locked predictions. These inputs are excluded. The original data path is `F:/dataset`. The optional speech encoder expects the audeering snapshot under `hf_cache/hub`.
 
+### Psychiatrist highlights and passage retrieval
+
+[Section 4.1 and Table S3B](supplement/passages.md) examine the base model in development. In 182 interviews, psychiatrists highlighted 40.77% of distinct retrieved turns versus 27.32% of unretrieved turns matched by interview and word count. In 178 interviews, paired retention and removal tests showed no clear difference in item MSE. The highlights do not identify individual symptoms or their direction.
+
+Run `python supplement/check_passages.py` to check the [retrieval](supplement/aggregate/retrieval.csv) and [intervention](supplement/aggregate/S3B.csv) summaries. The [reproduction script](supplement/reproduce_passages.py) requires authorized inputs and leaves the round 24 model unchanged.
+
 For an import check from this repository root, run the following after installing the dependencies.
 
 ```shell
