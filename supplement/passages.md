@@ -1,4 +1,6 @@
-# Passage analyses in Section 4.1 and Table S3B
+# Passage analyses in Section 4.2.3 and Table S3B
+
+For the speaker masks in the first part of Table S3B, see [speaker sensitivity](speaker.md).
 
 From the supplement directory, run `python check_passages.py` with NumPy to verify aggregate arithmetic and print the six table rows in order. This mode does not regenerate intervals from group means. The optional checks below use restricted inputs in the original participant order. No transcripts, participant records, individual losses or predictions are distributed.
 

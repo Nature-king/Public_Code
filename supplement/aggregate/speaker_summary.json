@@ -1,0 +1,125 @@
+[
+  {
+    "shared_only_at_same_total": {
+      "n": 188,
+      "method_mse": 0.6923973015985075,
+      "control_mse": 0.7009956427740629,
+      "mean_update_norm": 0.3715370618417034,
+      "estimate": 0.008598341175555323,
+      "ci_low": -0.0013246912256812463,
+      "ci_high": 0.018552116233451706,
+      "swap_p_two_sided": 0.09,
+      "positive": 100.0,
+      "negative": 79.0,
+      "tied": 9.0
+    },
+    "negated_polarity": {
+      "n": 188,
+      "method_mse": 0.69180172506681,
+      "control_mse": 0.736935293902677,
+      "mean_update_norm": 0.3482679662620867,
+      "estimate": 0.045133568835867006,
+      "ci_low": 0.02669553133782549,
+      "ci_high": 0.06372788513033255,
+      "swap_p_two_sided": 5e-05,
+      "positive": 117.0,
+      "negative": 62.0,
+      "tied": 9.0
+    },
+    "rotated_item_channels": {
+      "n": 188,
+      "method_mse": 0.6920002830356745,
+      "control_mse": 0.7163711552564418,
+      "mean_update_norm": 0.3113922085032179,
+      "estimate": 0.02437087222076721,
+      "ci_low": 0.013718353357642205,
+      "ci_high": 0.03517745017778636,
+      "swap_p_two_sided": 5e-05,
+      "positive": 113.0,
+      "negative": 66.0,
+      "tied": 9.0
+    }
+  },
+  {
+    "shared_only_at_same_total": {
+      "n": 188,
+      "method_mse": 0.6922694948908221,
+      "control_mse": 0.7009956427740629,
+      "mean_update_norm": 0.36646245953711903,
+      "estimate": 0.008726147883240741,
+      "ci_low": -0.0010781330742010487,
+      "ci_high": 0.018557642720300985,
+      "swap_p_two_sided": 0.0816,
+      "positive": 99.0,
+      "negative": 80.0,
+      "tied": 9.0
+    },
+    "negated_polarity": {
+      "n": 188,
+      "method_mse": 0.691652033270003,
+      "control_mse": 0.7367587910503304,
+      "mean_update_norm": 0.3423674126326603,
+      "estimate": 0.04510675778032742,
+      "ci_low": 0.0270511151713056,
+      "ci_high": 0.06311957757305808,
+      "swap_p_two_sided": 5e-05,
+      "positive": 118.0,
+      "negative": 61.0,
+      "tied": 9.0
+    },
+    "rotated_item_channels": {
+      "n": 188,
+      "method_mse": 0.691996123263515,
+      "control_mse": 0.7161725839976404,
+      "mean_update_norm": 0.3063277024792965,
+      "estimate": 0.024176460734125337,
+      "ci_low": 0.013712110816700816,
+      "ci_high": 0.034824511674979984,
+      "swap_p_two_sided": 5e-05,
+      "positive": 113.0,
+      "negative": 66.0,
+      "tied": 9.0
+    }
+  },
+  {
+    "shared_only_at_same_total": {
+      "n": 188,
+      "method_mse": 0.6905414352463439,
+      "control_mse": 0.7009956427740629,
+      "mean_update_norm": 0.2757051342107175,
+      "estimate": 0.010454207527719075,
+      "ci_low": 0.0027746413636483163,
+      "ci_high": 0.018271989535072707,
+      "swap_p_two_sided": 0.0081,
+      "positive": 102.0,
+      "negative": 75.0,
+      "tied": 11.0
+    },
+    "negated_polarity": {
+      "n": 188,
+      "method_mse": 0.6912277740010306,
+      "control_mse": 0.7240491426433519,
+      "mean_update_norm": 0.26028690798258114,
+      "estimate": 0.03282136864232106,
+      "ci_low": 0.01877361133070779,
+      "ci_high": 0.0470519698501189,
+      "swap_p_two_sided": 5e-05,
+      "positive": 113.0,
+      "negative": 64.0,
+      "tied": 11.0
+    },
+    "rotated_item_channels": {
+      "n": 188,
+      "method_mse": 0.6913208591174574,
+      "control_mse": 0.7099312313446927,
+      "mean_update_norm": 0.2212520542262174,
+      "estimate": 0.01861037222723534,
+      "ci_low": 0.010497582916552504,
+      "ci_high": 0.027052556380279834,
+      "swap_p_two_sided": 5e-05,
+      "positive": 108.0,
+      "negative": 69.0,
+      "tied": 11.0
+    }
+  }
+]

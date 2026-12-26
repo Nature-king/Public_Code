@@ -1,4 +1,4 @@
-"""Check the aggregate release or reproduce Section 4.1 and Table S3B from authorized inputs."""
+"""Check the aggregate release or reproduce Section 4.2.3 and Table S3B from authorized inputs."""
 from pathlib import Path
 import argparse
 import csv

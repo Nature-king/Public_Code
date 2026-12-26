@@ -1,2 +1,6 @@
 workbench/*24.py -text
 workbench/plan24.md -text
+
+# Keep submission archive checksums across operating systems.
+supplement/speaker.py -text
+supplement/aggregate/speaker_summary.json -text whitespace=cr-at-eol

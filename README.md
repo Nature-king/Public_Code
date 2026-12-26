@@ -20,9 +20,15 @@ Table 3 reports the following retrospective results on the 56 official E-DAIC in
 
 The research scripts retain the original directory layout. Use a separate working copy because some scripts write results. Full evaluation requires licensed datasets, feature caches, earlier experiment outputs, model weights and locked predictions. These inputs are excluded. The original data path is `F:/dataset`. The optional speech encoder expects the audeering snapshot under `hf_cache/hub`.
 
+### Speaker masking at a fixed total
+
+In the 188 Wizard-of-Oz interviews, reversing the direction of local evidence increased item MSE by 0.0451 both before and after excluding interviewer matches, to four decimal places. When we kept only local evidence aligned to participant turns, reversal increased item MSE by 0.0328 and reassignment by 0.0186. This post hoc analysis kept the shared features and neighboring context intact.
+
+See [Section 4.2.3 and Table S3B](supplement/speaker.md) for the [script](supplement/speaker.py), [aggregate results](supplement/aggregate/speaker_summary.json) and data requirements. Run `python supplement/check_speaker.py` to check the six contrasts without restricted data.
+
 ### Psychiatrist highlights and passage retrieval
 
-[Section 4.1 and Table S3B](supplement/passages.md) examine the base model in development. In 182 interviews, psychiatrists highlighted 40.77% of distinct retrieved turns versus 27.32% of unretrieved turns matched by interview and word count. In 178 interviews, paired retention and removal tests showed no clear difference in item MSE. The highlights do not identify individual symptoms or their direction.
+[Section 4.2.3 and Table S3B](supplement/passages.md) examine the base model in development. Across 182 interviews, psychiatrists highlighted an average of 40.77% of retrieved turns and 27.32% of unretrieved turns matched by interview and word count. In 178 interviews, paired retention and removal tests showed no clear difference in item MSE. The highlights do not identify individual symptoms or their direction.
 
 Run `python supplement/check_passages.py` to check the [retrieval](supplement/aggregate/retrieval.csv) and [intervention](supplement/aggregate/S3B.csv) summaries. The [reproduction script](supplement/reproduce_passages.py) requires authorized inputs and leaves the round 24 model unchanged.
 

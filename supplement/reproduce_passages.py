@@ -1,4 +1,4 @@
-"""Recompute the development-only passage comparisons in Section 4.1 and Table S3B."""
+"""Recompute the development-only passage comparisons in Section 4.2.3 and Table S3B."""
 import argparse
 import json
 import re
