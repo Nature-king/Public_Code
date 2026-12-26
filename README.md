@@ -10,8 +10,11 @@ Table 3 reports the following retrospective results on the 56 official E-DAIC in
 
 | Model | Total MAE | Total RMSE | Total CCC | Mean item CCC | Item MSE |
 |---|---:|---:|---:|---:|---:|
+| Calibrated additive | 3.219 | 4.104 | 0.763 | 0.568 | 0.6508 |
 | Base | 3.244 | 4.124 | 0.752 | 0.556 | 0.6503 |
 | Final (round 24) | 3.216 | 4.063 | 0.757 | 0.561 | 0.6281 |
+
+The [Table S1 checks](workbench/sensitivity/) cover allocation reselection, speech ablations and uniform preprocessing. Run `python workbench/sensitivity/verify.py` to verify the [aggregate results](supplement/aggregate/sensitivity/) without interview data. Item MSE remained lower after each individual exclusion.
 
 1. Use `run_edaic.py` for the base model and its fixed-total controls. Run `python demo.py` to check the constraints on synthetic data.
 2. The final model [reallocates item scores](workbench/profile24.py) and [adjusts the total](workbench/score24.py) separately. [freeze24.py](workbench/freeze24.py) combines them by bounded projection. In [test24.py](workbench/test24.py), `primary`, `profile`, `total_only` and `combined` denote the base, reallocation only, total adjustment only and final models.

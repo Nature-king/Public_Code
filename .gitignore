@@ -23,3 +23,8 @@ workbench/*_cache/
 # Two reviewed, group-level supplementary tables
 !/supplement/aggregate/S3B.csv
 !/supplement/aggregate/retrieval.csv
+
+# Reviewed Table S1 aggregate exports only
+!/supplement/aggregate/sensitivity/metrics.csv
+!/supplement/aggregate/sensitivity/paired.csv
+!/supplement/aggregate/sensitivity/inner_choices.csv

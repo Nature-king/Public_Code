@@ -1,0 +1,16 @@
+repeat,fold,n_auto,first,second
+0,0,21,text-none-full-isolate,text-none-full-half
+0,1,27,text-both-full-isolate,text-none-full-isolate
+0,2,23,acoustic-none-full-isolate,acoustic-both-full-isolate
+0,3,25,text-none-full-isolate,text-none-full-half
+0,4,24,text-both-full-half,acoustic-none-full-half
+1,5,22,direction-none-full-isolate,direction-both-full-isolate
+1,6,28,text-none-full-isolate,text-both-full-isolate
+1,7,23,text-both-full-half,text-both-full-isolate
+1,8,25,acoustic-none-full-isolate,acoustic-both-full-isolate
+1,9,22,acoustic-none-half-half,acoustic-both-half-half
+2,10,26,text-none-half-isolate,text-both-half-isolate
+2,11,22,acoustic-both-full-isolate,acoustic-none-full-isolate
+2,12,25,acoustic-none-half-isolate,acoustic-none-half-half
+2,13,21,text-none-full-isolate,text-both-full-isolate
+2,14,26,acoustic-none-full-half,acoustic-none-full-isolate

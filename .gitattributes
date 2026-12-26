@@ -4,3 +4,7 @@ workbench/plan24.md -text
 # Keep submission archive checksums across operating systems.
 supplement/speaker.py -text
 supplement/aggregate/speaker_summary.json -text whitespace=cr-at-eol
+
+# Preserve the submission archive bytes.
+workbench/sensitivity/*.py -text whitespace=cr-at-eol
+supplement/aggregate/sensitivity/*.csv -text whitespace=cr-at-eol

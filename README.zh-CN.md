@@ -10,8 +10,11 @@
 
 | 模型 | 总分 MAE | 总分 RMSE | 总分 CCC | 平均条目 CCC | 条目 MSE |
 |---|---:|---:|---:|---:|---:|
+| 校准加性模型 | 3.219 | 4.104 | 0.763 | 0.568 | 0.6508 |
 | 基础模型 | 3.244 | 4.124 | 0.752 | 0.556 | 0.6503 |
 | 第 24 轮 | 3.216 | 4.063 | 0.757 | 0.561 | 0.6281 |
+
+本次[表 S1 复核](workbench/sensitivity/)涵盖条目重选、语音消融和统一预处理。逐一剔除参与者后，精炼模型的条目 MSE 仍低于基础模型。运行 `python workbench/sensitivity/verify.py` 可直接核对[汇总结果](supplement/aggregate/sensitivity/)，无需访谈数据。
 
 1. `run_edaic.py` 运行基础模型及固定总分下的对照实验。`demo.py` 用合成数据验证评分约束。
 2. [条目重分配](workbench/profile24.py)和[总分调整](workbench/score24.py)分别计算。[最终组合](workbench/freeze24.py)执行有界投影。[评估](workbench/test24.py)中 `primary`、`profile`、`total_only`、`combined` 依次表示基础模型、仅重分配、仅调总分和最终模型。
