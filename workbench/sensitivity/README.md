@@ -2,7 +2,7 @@
 
 Run `python workbench/sensitivity/verify.py` from the repository root to check the published values and paired differences without any interview data. This compares the aggregate files and does not recompute predictions or intervals.
 
-The eight analysis scripts and three CSV files match the sensitivity directory in the submission archive. The full fitting workflow also requires legacy modules such as `edaic_conditional_profile_reconciliation` for calibration and authorized intermediate inputs.
+The calibrated additive comparator uses the scoring modules in the repository root and the calibration functions in this directory.
 
 The [aggregate files](../../supplement/aggregate/sensitivity/) accompany the scripts here. The original predictions and the selection used in the paper are unchanged. The official split was used during development. These analyses do not create an independent test set.
 
@@ -20,6 +20,21 @@ no_encoder removes the additional acoustic channels, including the joint timing 
 
 In a clean output directory, run python /path/to/sensitivity/checks.py /path/to/private_checks.npz with Python and NumPy. This writes metrics.csv and paired.csv in that directory. Keys use the sample name (development, holdout or official), two underscores and truth or a model key. Truth has shape (participants, 8). Predictions have shape (repeats, participants, 8). The sample sizes are 218, 30 and 56, with 3, 1 and 1 repeats. Align participant and item order before exporting. The full local output includes the original comparison and aggregate single-deletion diagnostics, omitted from the additional contrast file.
 
-### Fitting environment
+### Calibrated additive comparator
 
-The other scripts document the fitting steps and depend on the original research workspace, including earlier research modules, restricted interviews, cached representations, saved folds and intermediate predictions. They are not standalone entry points for the public repository. With those inputs available, keep this directory under workbench, include workbench, the repository root and Public_Code (if present) in PYTHONPATH, and set EDAIC_ROOT to the authorized corpus directory. Use only trusted local caches. Run cal.py, component.py, fold.py, mono.py, uniform.py, uniform_dev.py and assemble_checks.py in order in a fresh working copy. The audio driver uses the local wav2vec2 checkpoint and a CUDA device. Intermediate files include restricted arrays and should remain local.
+Run from the root of a fresh copy with authorized E-DAIC interviews, aligned feature caches and the three original evidence caches. Use a private output directory outside version control. None of these inputs or individual predictions are distributed.
+
+```sh
+python -m pip install -r requirements.txt
+python workbench/sensitivity/cal.py --dataset-dir path/to/EDAIC --feature-cache-dir path/to/features --evidence-dir path/to/evidence --output-dir path/to/private_results
+```
+
+The default run produces `cal_off.npz` and 15 development files named `cal_SEED_FOLD.npz`. To run a single repeat, append `--split development --seed 2024`. Use `--split official` for the retrospective comparison alone. Each file contains participant identifiers, observed items, predicted totals and reconciled items. Existing files are protected against overwrite.
+
+The comparator learns a monotone map from out-of-fold training totals before applying equal-weight projection. Its output is separate from the base and refined predictions. The reported development and official item MSEs are 0.7144 and 0.6508.
+
+See the [input layout](../../README.md#feature-caches) for the required NPZ arrays and evidence files.
+
+### Other research drivers
+
+The remaining ablation and selection scripts require the original research workspace, including saved folds, earlier modules and restricted intermediate predictions. In a trusted private working copy, place the comparator outputs beside `assemble_checks.py` under `workbench/sensitivity`. Include the workspace root, `workbench` and the scoring module directory in `PYTHONPATH`. Set `EDAIC_ROOT` to the authorized corpus directory. Run `component.py`, `fold.py`, `mono.py`, `uniform.py`, `uniform_dev.py` and `assemble_checks.py` in order. The audio driver requires a local wav2vec2 checkpoint and CUDA. Keep all intermediate files private.

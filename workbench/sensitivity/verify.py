@@ -3,7 +3,8 @@ import csv
 from pathlib import Path
 from math import isclose
 
-FOLDER = Path(__file__).resolve().parents[2] / "supplement" / "aggregate" / "sensitivity"
+HERE = Path(__file__).resolve().parent
+FOLDER = HERE if (HERE / "base").is_dir() else HERE.parents[1] / "supplement" / "aggregate" / "sensitivity"
 
 
 def read(name):
